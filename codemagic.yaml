@@ -8,7 +8,7 @@ workflows:
       - name: Generate Android project files
         script: |
           flutter create . --project-name iskra_dnya
-          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' android/app/src/main/AndroidManifest.xml
+          perl -i -pe 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' android/app/src/main/AndroidManifest.xml
       - name: Get Flutter packages
         script: |
           flutter pub get
